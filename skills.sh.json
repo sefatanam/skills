@@ -11,6 +11,11 @@
       "title": "Code style",
       "description": "Project-specific code style and engineering rules.",
       "skills": ["ms-dev"]
+    },
+    {
+      "title": "Databases",
+      "description": "Skills for copying and running local databases.",
+      "skills": ["metasonic-one2-sefat"]
     }
   ]
 }

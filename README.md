@@ -51,6 +51,17 @@ My code style and review style for the MS project, in one skill: how I write, fi
 
 **Requires:** Python 3, and a checkout with a `ClientApp/.eslintrc.new-code.json` and installed `node_modules` for the checker.
 
+### metasonic-one2-sefat
+
+Clone the `metasonicOne2_Sefat` dev SQL Server database into a local Docker SQL Server container. The script exports a bacpac from the dev server and imports it into `localhost,14331`. The source password is read from the environment or prompted for, and is never stored.
+
+**Use when:**
+
+- "Replicate the Sefat database locally"
+- "Restore my local metasonicOne2 copy after a restart"
+
+**Requires:** Docker, and a .NET 10 runtime for `sqlpackage` (`brew install dotnet@10`).
+
 ## Adding a skill
 
 See [AGENTS.md](AGENTS.md).
