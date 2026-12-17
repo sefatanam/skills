@@ -1,28 +1,10 @@
----
-name: ms-mr-code-style
-description: How a senior frontend developer on the MS project solves tickets, learned from the code of 34 of their merged Angular 11 merge requests. Covers where the fix goes, which helpers to extract, how specs are written, and which of their habits not to copy. Use when planning, writing or reviewing Angular or TypeScript client code in the MS repo (ASP.NET Core plus Angular 11, TypeScript 4.0, RxJS 6), alongside the ms-code-style skills. Not for other repositories.
-metadata:
-  author: sefatanam
-  version: "1.0.0"
----
+# Habits of accepted client merge requests
 
-# MS merged-MR code style
-
-Solve a ticket the way the reference developer's merged client changes do: a small diff at the layer that owns the problem, logic in a named pure function with its own spec, a template that only binds fields, a comment that says why.
-
-This is evidence from code, not from review comments. It was read from the diffs of 34 merged merge requests that changed the client, over about six months. Counts below are MRs out of 34 and were tallied by reading, so treat them as approximate.
-
-Applies only to an Angular 11 plus .NET checkout with a `ClientApp/.eslintrc.new-code.json`. Anywhere else, say so and stop. If `references/local.md` exists, read it. It is gitignored and holds the names and MR numbers behind these rules, so never copy from it into published files.
-
-## Precedence
-
-1. What Sefat says in this conversation.
-2. The checkout's `AGENTS.md` and config files (they can change per branch).
-3. `ms-code-style` or `ms-code-style-2`, if installed. They hold the lint and Angular 11 version limits. This skill adds how accepted solutions are shaped.
-4. This skill.
-5. The surrounding code.
+How a senior frontend developer on the MS project solves tickets, read from the diffs of 34 merged Angular 11 merge requests that changed the client, over about six months. Counts are MRs out of 34, tallied by reading, so they are approximate. This is evidence from code, not from review comments.
 
 Tags: **[habit]** in 10 or more of 34 MRs. **[common]** in 5 to 9. **[seen]** in 2 to 4. **[avoid]** the developer does it, but it breaks a project rule, so do not copy it.
+
+Short code patterns from these MRs are in [idioms.md](idioms.md).
 
 ## Where the fix goes
 
@@ -51,7 +33,7 @@ Tags: **[habit]** in 10 or more of 34 MRs. **[common]** in 5 to 9. **[seen]** in
 
 - Long-lived streams use `takeUntil(destroy$)`, with `next()` and `complete()` in `ngOnDestroy`. Observers get `disconnect()`. Every new long-lived subscription in the sample had a teardown.
 - One-shot HTTP calls may subscribe without cleanup.
-- Expose a private `Subject` as a public `readonly x$` stream through `asObservable()` when other components must react to a change. See [references/idioms.md](references/idioms.md).
+- Expose a private `Subject` as a public `readonly x$` stream through `asObservable()` when other components must react to a change.
 - **[avoid]** Duplicate operators, such as two `takeUntil` calls on the same pipe.
 
 ## Tests

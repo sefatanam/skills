@@ -1,6 +1,6 @@
 # Idioms seen in accepted client changes
 
-Short patterns that recur in the sampled merge requests. Names are placeholders. The version limits in `ms-code-style` still apply: no `inject()`, signals, typed forms or `@if`.
+Short patterns that recur in the sampled merge requests. Names are placeholders. The version limits in `angular-typescript.md` still apply: no `inject()`, signals, typed forms or `@if`.
 
 ## Pure helper with a thin delegate
 

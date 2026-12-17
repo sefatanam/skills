@@ -5,7 +5,7 @@ The config files in `ClientApp` are the source of truth: `.eslintrc.new-code.jso
 ## Check changed lines as CI does
 
 ```sh
-python3 -I ~/.claude/skills/ms-code-style-2/scripts/check_changed.py --repo <worktree> [--base origin/develop]
+python3 -I ~/.claude/skills/ms-dev/scripts/check_changed.py --repo <worktree> [--base origin/develop]
 ```
 
 It is read-only, and includes uncommitted and untracked files. Exit 0 is clean, 1 means ESLint errors, 2 means the check could not run. ESLint warnings and Prettier differences are printed but do not fail, as in CI. It does not check types, templates, i18n or C#.
