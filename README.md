@@ -53,7 +53,7 @@ My code style and review style for the MS project, in one skill: how I write, fi
 
 ### metasonic-one2-sefat
 
-Clone the `metasonicOne2_Sefat` dev SQL Server database into a local Docker SQL Server container. The script exports a bacpac from the dev server and imports it into `localhost,14331`. The source password is read from the environment or prompted for, and is never stored.
+Clone the `metasonicOne2_Sefat` dev SQL Server database into a local Docker SQL Server container. The script exports a bacpac from the dev server and imports it into `localhost,14331`. The source password is read from the environment or prompted for, and is never stored. `recreate.sh` brings the container back on the existing data volume, or attaches a folder of `.mdf`/`.ldf` files.
 
 **Use when:**
 

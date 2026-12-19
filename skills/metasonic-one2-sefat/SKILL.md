@@ -1,9 +1,9 @@
 ---
 name: metasonic-one2-sefat
-description: Clone the metasonicOne2_Sefat dev SQL Server database into a local Docker SQL Server container. Use when the user wants to copy, replicate, refresh or restore metasonicOne2_Sefat locally, after a restart, or when a local copy of the dev database is needed.
+description: Clone the metasonicOne2_Sefat dev SQL Server database into a local Docker SQL Server container. Use when the user wants to copy, replicate, refresh or restore metasonicOne2_Sefat locally, recreate its local SQL Server container, attach existing .mdf/.ldf data files, after a restart, or when a local copy of the dev database is needed.
 metadata:
   author: sefatanam
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # metasonicOne2_Sefat local clone
@@ -23,7 +23,20 @@ Copies the dev database from the shared SQL Server into a local Docker container
    scripts/clone.sh --reuse-bacpac   # import the bacpac from the last export
    ```
    The bacpac is written to `~/Documents/db-dumps/metasonicOne2_Sefat.bacpac`. Use `--reuse-bacpac` after a PC restart, when the source is unreachable, or when the bacpac is recent enough.
-5. Report the row and table counts the script prints. To compare with the source, count rows on both servers (`sys.partitions`, `index_id IN (0,1)`). A correct clone matched 37 tables and 126,804 rows on the last run.
+5. Report the row and table counts the script prints. To compare with the source, count rows on both servers (`sys.partitions`, `index_id IN (0,1)`). On 17 Dec the clone matched the source at 37 tables and 126,804 rows. Counts drift after that, so compare against the source again before relying on them.
+
+## Recreate the container without re-cloning
+
+When the container was removed but the data volume still exists, recreate it:
+
+```bash
+scripts/recreate.sh                  # new container on the existing volume metasonicone2-data
+scripts/recreate.sh --data-path DIR  # attach the .mdf/.ldf files in DIR (copied into volume metasonicone2-attached)
+```
+
+- The default mode does not copy anything. The database comes back from the volume, and the script checks that it is present.
+- `--data-path` copies the files into a fresh volume and attaches them as `metasonicOne2_Sefat`. The original volume is left alone. Afterwards, run `scripts/recreate.sh` again to return to the default volume.
+- If the database is missing from the volume, the script says so. Load it with `scripts/clone.sh --reuse-bacpac`.
 
 ## Local connection
 
@@ -33,6 +46,8 @@ Copies the dev database from the shared SQL Server into a local Docker container
 - Query it: `docker exec -e SQLCMDPASSWORD=... metasonicone2-local /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -Q "..."`.
 
 ## After a PC restart
+
+Run `scripts/recreate.sh` if the container no longer exists.
 
 The container uses `--restart unless-stopped`, so it comes back with Docker after a reboot. If it is stopped, the script runs `docker start` on it. The data lives in the `metasonicone2-data` volume, so the database survives restarts. `--reuse-bacpac` is only needed to replace the local copy with the last export.
 
